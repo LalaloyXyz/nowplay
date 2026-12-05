@@ -24,7 +24,7 @@
 
 <br><br>
 
-<img src="https://extensions.gnome.org/extension-data/screenshots/screenshot_10105_Lt1gJj3.gif" alt="Now Play Preview">
+<img src="https://cdn.extensions.gnome.org/extension-data/screenshots/screenshot_10105_Gaz7OKV.gif" alt="Now Play Preview">
 
 </div>
 
