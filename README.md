@@ -61,8 +61,7 @@ Designed to feel native to GNOME while staying clean, fast.
 
 - Translucent cards with rounded corners and soft borders
 - A soft bottom glow that follows the album artwork's dominant color
-- Rounded backdrop blur when the optional `gnome-rounded-blur` library is installed (also used by Blur my Shell)
-- Without that library, cards retain their translucent tint without blur
+- Built-in rounded backdrop blur, with no extra libraries or Blur my Shell required
 
 ### 🖱 Easy Access
 
@@ -126,12 +125,23 @@ or use the Download button above.
 
 ### Manual Installation
 
+Install the downloaded ZIP with GNOME's installer, which also compiles the settings schema:
+
+```bash
+gnome-extensions install --force nowplay@LalaloyXyz.shell-extension.zip
+```
+
+To build and install from source:
+
 ```bash
 git clone https://github.com/LalaloyXyz/nowplay.git
 cd nowplay
 
-cp -r nowplay@LalaloyXyz \
-~/.local/share/gnome-shell/extensions/
+out=$(mktemp -d)
+gnome-extensions pack --force \
+  --extra-source=datafetch.js --extra-source=ui.js --extra-source=debug.js \
+  -o "$out" .
+gnome-extensions install --force "$out/nowplay@LalaloyXyz.shell-extension.zip"
 ```
 
 Enable the extension:
@@ -141,6 +151,13 @@ gnome-extensions enable nowplay@LalaloyXyz
 ```
 
 Restart GNOME Shell or log out and back in.
+
+If you copied or unzipped the files directly and Settings reports a missing
+`schemas/gschemas.compiled`, compile the installed schema, then close and reopen Settings:
+
+```bash
+glib-compile-schemas --strict ~/.local/share/gnome-shell/extensions/nowplay@LalaloyXyz/schemas/
+```
 
 ---
 

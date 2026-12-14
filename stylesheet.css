@@ -14,30 +14,26 @@
     background-gradient-direction: vertical;
     background-gradient-start: rgba(5, 5, 9, 0.94);
     background-gradient-end: rgba(5, 5, 9, 0.02);
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.10);
 }
 
 .dinamic-progress-track {
-    height: 4px;
+    height: 6px;
     border-radius: 99px;
-    background-color: rgba(164, 204, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.26);
 }
 
 .dinamic-progress-fill {
-    height: 4px;
-    border-radius: 99px;
-    background-gradient-direction: horizontal;
-    background-gradient-start: #ffffff;
-    background-gradient-end: #a8dcff;
+    height: 6px;
+    border-radius: 99px 0 0 99px;
+    background-color: rgba(255, 255, 255, 0.92);
 }
 
 .dinamic-progress-thumb {
-    width: 6px;
-    height: 6px;
-    border: 2px solid #ffffff;
+    width: 12px;
+    height: 12px;
     border-radius: 99px;
-    background-color: #59b7ff;
-    box-shadow: 0 0 8px 2px rgba(83, 180, 255, 0.80);
+    background-color: #ffffff;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.65);
 }
 
 .dinamic-status-bar {
@@ -74,4 +70,92 @@
 
 .dinamic-player-menu-item:active {
     background-color: rgba(52, 211, 153, 0.24);
+}
+
+.dinamic-standby-button,
+.dinamic-standby-button:hover,
+.dinamic-standby-button:focus,
+.dinamic-standby-button:active,
+.dinamic-standby-primary-button,
+.dinamic-standby-primary-button:hover,
+.dinamic-standby-primary-button:focus,
+.dinamic-standby-primary-button:active {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    color: #ffffff;
+    transition-duration: 150ms;
+}
+
+.dinamic-standby-progress-track {
+    height: 8px;
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+.dinamic-standby-progress-fill {
+    height: 8px;
+    border-radius: 99px 0 0 99px;
+    background-color: rgba(255, 255, 255, 0.92);
+}
+
+.dinamic-standby-progress-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 99px;
+    background-color: #ffffff;
+    box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.70);
+}
+
+.dinamic-standby-mode-bar {
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dinamic-standby-mode-thumb {
+    border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.dinamic-standby-mode-tab,
+.dinamic-standby-mode-tab:hover,
+.dinamic-standby-mode-tab:focus,
+.dinamic-standby-mode-tab:active {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.58);
+    transition-duration: 180ms;
+}
+
+.dinamic-standby-mode-tab:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.dinamic-standby-mode-tab-active,
+.dinamic-standby-mode-tab-active:hover,
+.dinamic-standby-mode-tab-active:focus {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.dinamic-standby-lyric-line {
+    font-size: 22px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.30);
+    padding: 5px 0;
+    transition-duration: 260ms;
+}
+
+.dinamic-standby-lyric-active {
+    font-size: 31px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 4px 24px rgba(255, 255, 255, 0.22), 0 2px 16px rgba(0, 0, 0, 0.48);
 }

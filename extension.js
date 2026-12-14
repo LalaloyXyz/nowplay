@@ -1,7 +1,7 @@
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import GLib from 'gi://GLib';
 
-import { MprisDataFetcher } from './datafetch.js';
+import { MprisDataFetcher, LyricsFetcher } from './datafetch.js';
 import { DinamicUi } from './ui.js';
 import { initDebug, debugLog } from './debug.js';
 
@@ -9,6 +9,7 @@ export default class DinamicMediaPopup extends Extension {
     constructor(metadata) {
         super(metadata);
         this._data = null;
+        this._lyrics = null;
         this._ui = null;
         this._positionTimer = 0;
     }
@@ -17,11 +18,15 @@ export default class DinamicMediaPopup extends Extension {
         initDebug();
         debugLog('enabling');
 
+        this._lyrics = new LyricsFetcher();
+
         this._ui = new DinamicUi({
             uuid: this.uuid,
             name: this.metadata.name,
             settings: this.getSettings(),
             onOpenPopup: () => this._openPopup(),
+            onRestorePopup: () => this._restorePopup(),
+            onFetchLyrics: player => this._lyrics?.fetch(player),
             onControl: method => this._data?.sendControl(method),
             onSeek: (position, player) => this._data?.seekTo(position, player),
             onSelectPlayer: busName => this._data?.setSelectedPlayer(busName),
@@ -44,6 +49,11 @@ export default class DinamicMediaPopup extends Extension {
             this._data = null;
         }
 
+        if (this._lyrics) {
+            this._lyrics.destroy();
+            this._lyrics = null;
+        }
+
         if (this._ui) {
             this._ui.disable();
             this._ui = null;
@@ -64,6 +74,8 @@ export default class DinamicMediaPopup extends Extension {
 
         if (this._ui.popupVisible)
             this._ui.buildPopupContent(player, players);
+        if (this._ui.standbyVisible)
+            this._ui.updateStandby(player);
     }
 
     _openPopup() {
@@ -72,6 +84,15 @@ export default class DinamicMediaPopup extends Extension {
 
         this._ui.showPopup(player, this._data.playersList);
         this._startPositionPolling();
+    }
+
+    _restorePopup() {
+        const player = this._data?.activePlayer;
+        if (!player || !this._ui) return false;
+
+        this._ui.showPopup(player, this._data.playersList, false);
+        this._startPositionPolling();
+        return true;
     }
 
     _startPositionPolling() {
@@ -96,7 +117,7 @@ export default class DinamicMediaPopup extends Extension {
     }
 
     async _tick() {
-        if (!this._data?.activePlayer || !this._ui?.popupVisible) {
+        if (!this._data?.activePlayer || (!this._ui?.popupVisible && !this._ui?.standbyVisible)) {
             this._stopPositionPolling();
             return;
         }
